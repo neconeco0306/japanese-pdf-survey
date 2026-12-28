@@ -1,0 +1,6 @@
+pdf/
+out/
+node_modules/
+__pycache__/
+repaired/
+src/
