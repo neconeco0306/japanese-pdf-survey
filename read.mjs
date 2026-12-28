@@ -20,7 +20,7 @@ const readers = {
   "flowise": async f => docs(await new (await imp("@langchain/community/document_loaders/fs/pdf")).PDFLoader(new Blob([fs.readFileSync(f)]), { pdfjs: () => imp("pdf-parse/lib/pdf.js/v1.10.100/build/pdf.js").then(m => m.default ?? m) }).load()),   // nodes/documentloaders/Pdf/Pdf.ts
   "llamaindex-ts": async f => docs(await new (await imp("@llamaindex/readers/pdf")).PDFReader().loadDataAsContent(new Uint8Array(fs.readFileSync(f)))),
 };
-if (one) { console.log = console.warn = () => {}; let r; try { const t = await readers[name](one); r = { bag: bag(t), any: /\S/.test(t), whole }; } catch (e) { r = { error: String(e?.message ?? e).slice(0, 100) }; } fs.writeSync(1, "\n@@" + JSON.stringify(r) + "\n"); process.exit(0); }
+if (one) { console.log = console.warn = () => {}; let r; try { const t = await readers[name](one); r = { bag: bag(t), chars: [...t.replace(/\s/g, "")].length, whole }; } catch (e) { r = { error: String(e?.message ?? e).slice(0, 100) }; } fs.writeSync(1, "\n@@" + JSON.stringify(r) + "\n"); process.exit(0); }
 const files = fs.readdirSync(src).filter(f => f.endsWith(".pdf")).sort(), res = [];
 const run = f => new Promise(ok => { const p = spawn(process.execPath, [process.argv[1], name, src, path.resolve(src, f)], { stdio: ["ignore", "pipe", "ignore"] }); let s = ""; p.stdout.on("data", d => s += d); const t = setTimeout(() => p.kill("SIGKILL"), 90000); p.on("close", () => { clearTimeout(t); const m = s.split("\n@@")[1]; ok({ file: f, ...(m ? JSON.parse(m) : { error: "timeout or crash" }) }); }); });
 let i = 0; await Promise.all([0, 1, 2, 3].map(async () => { while (i < files.length) { const k = i++; res[k] = await run(files[k]); } }));

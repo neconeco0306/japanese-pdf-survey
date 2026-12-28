@@ -17,7 +17,7 @@ def pymupdf(f):
     d = pymupdf.open(f); return "".join(d[i].get_text() for i in range(min(N, len(d))))
 def work(f, q):
     logging.disable(50)
-    try: q.put({"bag": bag(globals()[name.replace("-", "_")](f))})
+    try: t = globals()[name.replace("-", "_")](f); q.put({"bag": bag(t), "chars": len("".join(t.split()))})
     except BaseException as e: q.put({"error": type(e).__name__ + ": " + str(e)[:80]})
 def run(f):
     q = mp.Queue(); p = mp.Process(target=work, args=(f, q)); p.start()
