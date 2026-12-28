@@ -49,7 +49,7 @@ It is not only a problem of old files. At least 17 of the 76 were made in 2025 o
 
 PDFium (in Dify) and PyMuPDF are independent of pdf.js, and both returned at least half of the reference in every file, so the reference is not the cause.
 
-LangChain.js, LlamaIndex, LlamaIndex.TS and AnythingLLM ran their own loader code. For n8n, Flowise, LobeChat, Open WebUI and Dify, I copied the call from their source and used the version they pin. I did not run the full applications.
+LangChain.js, LlamaIndex, LlamaIndex.TS and AnythingLLM ran their own loader code. For n8n, Flowise, LobeChat, Open WebUI and Dify, I copied the call from their source and used the version they pin. I did not run the full applications on these files. I did run the real n8n 3.7.6 on the 17 small test PDFs of [cjk-pdf-survival](https://github.com/neconeco0306/cjk-pdf-survival/blob/main/.github/workflows/n8n.yml): "Extract from File" lost all the Japanese, Chinese and Korean text in each, and the run ended with `success`.
 
 ## Limits
 
@@ -79,4 +79,4 @@ Made with an AI assistant (Claude). Code: MIT license. Tell me if a number is wr
 
 直した写しを作る道具: [cjk-pdf-repair](https://github.com/neconeco0306/cjk-pdf-repair)。直す所がなければ、そう表示します(76個中64個が直りました。残りは暗号つきなので断ります)
 
-公開されているPDFでの割合なので、会社の中の文書では違うかもしれません。道具の全体は動かしておらず、PDFを読む部分だけを測りました。
+公開されているPDFでの割合なので、会社の中の文書では違うかもしれません。この割合は、道具の全体でなく、PDFを読む部分だけで測りました。n8nだけは本物も動かし、小さな試験用PDF 17個の全部で同じ事が起きると確かめました。
