@@ -49,7 +49,7 @@ jobs:
           if [ -n "$APT" ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q $APT >/dev/null; fi
           if [ -n "$PIP" ]; then pip install -q $PIP; python read.py "$R"
           else
-            cd js; npm init -y >/dev/null; if [ -n "$OVER" ]; then npm pkg set "overrides.pdfjs-dist=$OVER"; fi; npm install --ignore-scripts --no-audit --no-fund --legacy-peer-deps $NPM; grep -H '"version"' $(find node_modules -path "*pdfjs-dist/package.json" -o -path "*pdf-parse/package.json")
+            cd js; npm init -y >/dev/null; if [ -n "$OVER" ]; then npm pkg set "overrides.pdfjs-dist=$OVER"; fi; npm install --ignore-scripts --no-audit --no-fund --legacy-peer-deps $NPM; grep -H '"version"' $(find node_modules -path "*pdfjs-dist/package.json" -o -path "*pdf-parse/package.json" -o -path "*unpdf/package.json") || true
             if [ "$R" = anythingllm ]; then curl -fsS -o PDFLoader.cjs https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/v1.21.0/collector/processSingleFile/convert/asPDF/PDFLoader/index.js; fi
             OUT=../out node ../read.mjs "$R" ../pdf
           fi

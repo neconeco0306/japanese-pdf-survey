@@ -4,14 +4,14 @@
 
 The sample is random PDFs from Japanese government, municipal, university and company websites in [Common Crawl](https://commoncrawl.org/) (December 2026), the same number from each of the four. I read them with the library, the version and the options that each tool uses.
 
-| Reader | Half or more of the Japanese missing |
+| Reader | Half or more of the Japanese missing or wrong |
 |---|---|
 | n8n 3.7.6, "Extract from File" and the PDF loader for AI nodes | 76 of 651 (11.7%) |
 | LobeChat, commit `faa2118`, both the file loader and the knowledge base loader | 76 of 651 and 76 of 650 |
 | Flowise 3.1.4, PDF node with its default settings | 76 of 650 |
 | AnythingLLM 1.21.0 | 76 of 650. For 39 of them it then tries OCR, see below |
-| Open WebUI 0.14.3, default PDF engine | 57 of 651 (8.8%), missing or replaced by wrong characters |
-| LlamaIndex (Python), `llama-index-readers-file` 0.8.0 | 57 of 651, the same |
+| Open WebUI 0.14.3, default PDF engine | 57 of 651 (8.8%), wrong characters |
+| LlamaIndex (Python), `llama-index-readers-file` 0.8.0 | 57 of 651, wrong characters |
 | **Dify 1.21.1** | **0** |
 | PyMuPDF 2.3, for comparison | 0 |
 | No longer maintained: LangChain.js `@langchain/community` 1.1.29, LlamaIndex.TS `@llamaindex/readers` 3.1.22 | 76 of 651 each |
@@ -22,6 +22,8 @@ With pdf.js, not one Japanese character came back from 62 of the 76 files. The 7
 
 - **40 of the 76 files give no text at all** on the first 10 pages with pdf.js. A tool can notice that, and some do: n8n's knowledge feature refuses such a file, and AnythingLLM tries OCR. AnythingLLM's OCR reads English unless you choose another language. I did not measure what it gets.
 - **The other 36 give some text**, such as numbers, Latin letters or part of the Japanese. Nothing looks wrong to the tool. In a knowledge base, the search does not find the missing part, and the model is not told about it.
+
+- **With pypdf, in Open WebUI and LlamaIndex (Python), all 57 files give text.** It has at least 80% as many characters as the correct text, but they are other characters. In 42 files, none of them is Japanese.
 
 pdf.js can write a warning about `cMapUrl` to the server's log. The caller gets no error.
 
@@ -63,12 +65,12 @@ Made with an AI assistant (Claude). Code: MIT license. Tell me if a number is wr
 
 ## 日本語
 
-**文字の入った日本の公開PDFを651個調べたら、約9個に1個で、AIの道具に読ませると日本語の半分以上が消えました。読み取りは「成功」と返ります。**
+**文字の入った日本の公開PDFを651個調べたら、約9個に1個で、AIの道具に読ませると日本語の半分以上が消えるか、別の文字に化けました。読み取りは「成功」と返ります。**
 
 官公庁・自治体・大学・会社のサイトから同じ数ずつPDFを無作為に集め、それぞれの道具と同じ部品・同じ版・同じ設定で読みました。
 
 - n8n、LobeChat、Flowise、AnythingLLM: 76個(11.7%)
-- Open WebUI、LlamaIndex(Python): 57個(8.8%)。消えるほかに、別の字に化ける物もあります
+- Open WebUI、LlamaIndex(Python): 57個(8.8%)。こちらは消えずに、ほぼ同じ量の別の文字に化けます
 - Dify: 0個
 
 76個のうち40個は、文字が1つも取れません(最初の10ページ)。これは道具の側で気づけます。n8nのナレッジ機能は登録を断り、AnythingLLMは画像からの読み取り(OCR、最初の設定は英語)を試します。残りの36個は数字や一部の文字だけが残るので、道具も使う人も気づきにくい物です。

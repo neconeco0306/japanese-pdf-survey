@@ -9,7 +9,6 @@
 | flowise | Flowise 3.1.4, @langchain/community 1.1.12, pdf-parse 1.1.1 | 650 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 1 |
 | langchain-js | @langchain/community 1.1.29, pdf-parse 2.4.5 | 651 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 0 |
 | llama-index | llama-index-readers-file 0.8.0 | 651 | **57 (8.8%)** | 6.8% to 11.2% | 61 | 0 |
-| llamaindex-ts | @llamaindex/readers 3.1.22 | 651 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 0 |
 | lobechat-file | LobeChat faa2118, pdfjs-dist 5.4.530 | 651 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 0 |
 | lobechat-knowledge | LobeChat faa2118, pdf-parse 1.1.4 | 650 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 1 |
 | n8n-extract | n8n 3.7.6, pdfjs-dist 6.3.289 | 651 | **76 (11.7%)** | 9.4% to 14.4% | 80 | 0 |
