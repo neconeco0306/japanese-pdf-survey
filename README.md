@@ -35,7 +35,7 @@ It is not only a problem of old files. At least 17 of the 76 were made in 2025 o
 
 ## What to do
 
-- **You use one of these tools:** [pdf-missing-cjk](https://github.com/neconeco0306/pdf-missing-cjk) finds such PDFs, and [cjk-pdf-repair](https://github.com/neconeco0306/cjk-pdf-repair) makes a repaired copy. It repaired 64 of the 76, and pdf.js without the tables then returned as many Japanese characters as with them. It refused the other 12 because they are encrypted.
+- **You use one of these tools:** [cjk-pdf-repair](https://github.com/neconeco0306/cjk-pdf-repair) makes a repaired copy, or says that there is nothing to repair. It repaired 64 of the 76, and pdf.js without the tables then returned as many Japanese characters as with them. It refused the other 12 because they are encrypted.
 - **You write such a tool, with `pdfjs-dist` or `pdf-parse` 2.x:** pass `cMapUrl` (a path ending in `/`) and `cMapPacked: true` to `getDocument` or `new PDFParse`. The tables are in the `cmaps` folder of `pdfjs-dist`. With them, pdf.js reads the 76 files.
 - **With `pdf-parse` 1.x:** move to 2.x or to `pdfjs-dist` first. It contains pdf.js 1.10.100, which loads the tables with `XMLHttpRequest`, so in Node.js `cMapUrl` alone does not help. I tried it on the 76 files, and none got better.
 
@@ -77,7 +77,6 @@ Made with an AI assistant (Claude). Code: MIT license. Tell me if a number is wr
 
 原因は、文字を読むための変換表を、道具が読み込んでいない事です。古いPDFだけでなく、2025〜26年に作られた物でも起きます。
 
-- 自分のPDFを調べる: [pdf-missing-cjk](https://github.com/neconeco0306/pdf-missing-cjk)
-- 直した写しを作る: [cjk-pdf-repair](https://github.com/neconeco0306/cjk-pdf-repair)(76個中64個が直りました。残りは暗号つきなので断ります)
+直した写しを作る道具: [cjk-pdf-repair](https://github.com/neconeco0306/cjk-pdf-repair)。直す所がなければ、そう表示します(76個中64個が直りました。残りは暗号つきなので断ります)
 
 公開されているPDFでの割合なので、会社の中の文書では違うかもしれません。道具の全体は動かしておらず、PDFを読む部分だけを測りました。
