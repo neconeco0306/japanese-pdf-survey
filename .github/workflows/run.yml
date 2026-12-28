@@ -23,11 +23,12 @@ jobs:
           - {r: pdfjs-maps, npm: "pdfjs-dist@6.5.438", v: "pdfjs-dist 6.5.438 + cMapUrl"}
           - {r: pdfjs, npm: "pdfjs-dist@6.5.438", v: "pdfjs-dist 6.5.438"}
           - {r: n8n-extract, npm: "pdfjs-dist@6.3.289", v: "n8n 3.7.6, pdfjs-dist 6.3.289"}
-          - {r: n8n-loader, npm: "pdf-parse@2.4.5", v: "n8n 3.7.6, pdf-parse 2.4.5"}
-          - {r: anythingllm, npm: "pdf-parse@1.1.1", v: "AnythingLLM 1.21.0, pdf-parse 1.1.1"}
+          - {r: n8n-loader, npm: "pdf-parse@2.4.5 pdfjs-dist@6.3.289", over: "6.3.289", v: "n8n 3.7.6, pdf-parse 2.4.5 with pdfjs-dist 6.3.289"}
+          - {r: anythingllm, npm: "pdf-parse@1.1.4", v: "AnythingLLM 1.21.0, pdf-parse 1.1.4"}
           - {r: flowise, npm: "pdf-parse@1.1.1 @langchain/community@1.1.12 @langchain/core @langchain/classic", v: "Flowise 3.1.4, @langchain/community 1.1.12, pdf-parse 1.1.1"}
           - {r: langchain-js, npm: "pdf-parse@2.4.5 @langchain/community@1.1.29 @langchain/core @langchain/classic", v: "@langchain/community 1.1.29, pdf-parse 2.4.5"}
-          - {r: lobechat, npm: "pdfjs-dist@5.4.530", v: "LobeChat (canary, 2026-12-28), pdfjs-dist 5.4.530"}
+          - {r: lobechat-file, npm: "pdfjs-dist@5.4.530", v: "LobeChat faa2118, pdfjs-dist 5.4.530"}
+          - {r: lobechat-knowledge, npm: "pdf-parse@1.1.4", v: "LobeChat faa2118, pdf-parse 1.1.4"}
           - {r: llamaindex-ts, npm: "@llamaindex/readers@3.1.22 @llamaindex/core @llamaindex/env", v: "@llamaindex/readers 3.1.22"}
           - {r: open-webui, pip: "pypdf==6.21.4 cryptography==48.0.1", v: "Open WebUI 0.14.3, pypdf 6.21.4"}
           - {r: llama-index, pip: "llama-index-readers-file==0.8.0 cryptography", v: "llama-index-readers-file 0.8.0"}
@@ -42,13 +43,13 @@ jobs:
         with: {python-version: "3.12"}
       - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
         with: {node-version: "22"}
-      - env: {NPM: "${{ matrix.npm }}", PIP: "${{ matrix.pip }}", APT: "${{ matrix.apt }}", R: "${{ matrix.r }}", V: "${{ matrix.v }}"}
+      - env: {NPM: "${{ matrix.npm }}", PIP: "${{ matrix.pip }}", APT: "${{ matrix.apt }}", R: "${{ matrix.r }}", OVER: "${{ matrix.over }}", V: "${{ matrix.v }}"}
         run: |
           mkdir -p out js; echo "$V" > "out/$R.version"
           if [ -n "$APT" ]; then sudo apt-get update -q >/dev/null; sudo apt-get install -y -q $APT >/dev/null; fi
           if [ -n "$PIP" ]; then pip install -q $PIP; python read.py "$R"
           else
-            cd js; npm init -y >/dev/null; npm install --ignore-scripts --no-audit --no-fund --legacy-peer-deps $NPM
+            cd js; npm init -y >/dev/null; if [ -n "$OVER" ]; then npm pkg set "overrides.pdfjs-dist=$OVER"; fi; npm install --ignore-scripts --no-audit --no-fund --legacy-peer-deps $NPM; npm ls pdfjs-dist pdf-parse || true
             if [ "$R" = anythingllm ]; then curl -fsS -o PDFLoader.cjs https://raw.githubusercontent.com/Mintplex-Labs/anything-llm/v1.21.0/collector/processSingleFile/convert/asPDF/PDFLoader/index.js; fi
             OUT=../out node ../read.mjs "$R" ../pdf
           fi
